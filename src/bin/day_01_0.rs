@@ -48,5 +48,14 @@ fn main() -> Result<(), Box<dyn Error>> {
         * numbers.get(3).unwrap().0 as u32;
     println!("LÖSUNG drei_seltenste---->>{}<<---", result_three_least);
 
+    // schöne lösung um die multiplikation in einer iteratorkette zu erledigen
+    let better_result: u32 = numbers
+        .iter() // iteriert übers tupel
+        .skip(1) // überspringt den ersten wert, da bei mir (1, 0)
+        .take(3) // nimmt die nächsten drei tupel
+        .map(|num| num.0 as u32) // nimmt den ersten wert des tupels
+        .product(); // und multipliziere einfach
+    println!("{better_result}");
+
     Ok(())
 }
