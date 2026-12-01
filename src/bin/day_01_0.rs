@@ -4,6 +4,7 @@ use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("ahoi santa!");
+    println!("###############-----DAY one-----###################");
     let list_ids = fs::read_to_string("inputs/day01-0.txt")?;
     //erzeuge vector von tupeln -> (id, anzahl)
     let mut numbers = vec![(1u16, 0u16)];
@@ -36,7 +37,16 @@ fn main() -> Result<(), Box<dyn Error>> {
         * numbers.get(sets - 2).unwrap().0 as u32
         * numbers.get(sets - 3).unwrap().0 as u32;
 
-    println!("LÖSUNG ---->>{}<<---", result);
+    println!("###############-----PART one-----###################");
+    //erste aufgabe die häufigsten drei IDs multipliziert
+    println!("LÖSUNG drei_häufigste---->>{}<<---", result);
+
+    //aufgabe teil zwei
+    println!("###############-----PART two-----###################");
+    let result_three_least = numbers.get(1).unwrap().0 as u32
+        * numbers.get(2).unwrap().0 as u32
+        * numbers.get(3).unwrap().0 as u32;
+    println!("LÖSUNG drei_seltenste---->>{}<<---", result_three_least);
 
     Ok(())
 }
